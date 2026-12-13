@@ -58,7 +58,6 @@ LOCAL_CFLAGS += -DQCAMERA_HAL1_SUPPORT
 LOCAL_SRC_FILES += \
         HAL/QCamera2HWI.cpp \
         HAL/QCameraMuxer.cpp \
-        HAL/QCameraMem.cpp \
         HAL/QCameraStateMachine.cpp \
         HAL/QCameraChannel.cpp \
         HAL/QCameraStream.cpp \
@@ -66,7 +65,12 @@ LOCAL_SRC_FILES += \
         HAL/QCamera2HWICallbacks.cpp \
         HAL/QCameraParameters.cpp \
 	HAL/CameraParameters.cpp \
-        HAL/QCameraParametersIntf.cpp \
+        HAL/QCameraParametersIntf.cpp
+endif
+
+# Used by HAL3 as well
+LOCAL_SRC_FILES += \
+        HAL/QCameraMem.cpp \
         HAL/QCameraThermalAdapter.cpp \
         util/QCameraFOVControl.cpp \
         util/QCameraHALPP.cpp \
@@ -75,7 +79,6 @@ LOCAL_SRC_FILES += \
         util/QCameraPprocManager.cpp \
         util/QCameraBokeh.cpp \
         util/QCameraClearSight.cpp
-endif
 
 # System header file path prefix
 LOCAL_CFLAGS += -DSYSTEM_HEADER_PREFIX=sys
